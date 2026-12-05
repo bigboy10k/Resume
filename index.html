@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supawich Saard (LEO) — Full-Stack Developer & AI Systems Builder</title>
+    <meta name="description" content="Portfolio and Resume of Supawich Saard (LEO), ICT undergraduate specializing in Full-Stack Web Development, Software Engineering, AI Workflow Automation (n8n, ComfyUI, Local LLMs), and Project Management.">
+    <meta name="author" content="Supawich Saard">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph for AI & Social Previews -->
+    <meta property="og:title" content="Supawich Saard — Full-Stack Developer & AI Systems Builder">
+    <meta property="og:description" content="ICT undergraduate passionate about Full-Stack Web Development, Software Engineering, and AI Workflow Automation. Available for Software, AI & PM internships.">
+    <meta property="og:type" content="website">
+
+    <!-- Structured Data (JSON-LD) for AI Search & ATS Crawlers -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Supawich Saard",
+      "alternateName": ["Suppawit Sa-ard", "LEO", "ศุภวิชญ์ สะอาด"],
+      "jobTitle": "Full-Stack Developer & AI Systems Builder",
+      "description": "Information and Communication Technology (ICT) undergraduate passionate about Full-Stack Web Development, Software Engineering, and AI Workflow Automation.",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Mahidol University, Faculty of Information and Communication Technology (ICT)"
+      },
+      "knowsAbout": [
+        "Full-Stack Web Development",
+        "React",
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "Python",
+        "Java",
+        "MySQL",
+        "n8n",
+        "ComfyUI",
+        "Local LLMs",
+        "Linux",
+        "Cisco Packet Tracer",
+        "Wireshark",
+        "Project Management"
+      ],
+      "sameAs": [
+        "https://github.com/your-username",
+        "https://www.linkedin.com/in/supawich-saard-325085454/"
+      ]
+    }
+    </script>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js (r128) for 3D Monochrome Wireframe Motion -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        mono: {
+                            light: '#FAFAFA',
+                            dark: '#09090B',
+                            borderLight: '#E4E4E7',
+                            borderDark: '#27272A',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #A1A1AA; }
+        .dark ::-webkit-scrollbar-thumb { background: #3F3F46; }
+
+        .bg-architectural-grid {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(9, 9, 11, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(9, 9, 11, 0.035) 1px, transparent 1px);
+        }
+        .dark .bg-architectural-grid {
+            background-image: 
+                linear-gradient(to right, rgba(250, 250, 250, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(250, 250, 250, 0.035) 1px, transparent 1px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: scale(0.97) translateY(8px);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop.open .modal-panel {
+            transform: scale(1) translateY(0);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #printable-resume-sheet, #printable-resume-sheet * { visibility: visible; }
+            #printable-resume-sheet {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none !important;
+                box-shadow: none !important;
+            }
+        }
+
+        /* 3D Perspective Tilt Cards, Elevated Surface Contrast & Specular Monochrome Sheen */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.03, 0.98, 0.52, 0.99), border-color 0.2s ease, box-shadow 0.25s ease;
+            will-change: transform;
+            background-color: rgba(255, 255, 255, 0.94);
+            border-color: rgba(212, 212, 216, 0.9);
+            box-shadow: 0 4px 20px -2px rgba(9, 9, 11, 0.06), 0 1px 3px rgba(9, 9, 11, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .tilt-card {
+            background-color: rgba(20, 20, 24, 0.88);
+            border-color: rgba(63, 63, 70, 0.65);
+            box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+        }
+        .tilt-card:hover {
+            box-shadow: 0 10px 28px -4px rgba(9, 9, 11, 0.1), 0 2px 6px rgba(9, 9, 11, 0.05);
+        }
+        .dark .tilt-card:hover {
+            box-shadow: 0 16px 38px -4px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+        .surface-pill {
+            background-color: rgba(255, 255, 255, 0.94);
+            border-color: rgba(212, 212, 216, 0.9);
+            box-shadow: 0 2px 10px -2px rgba(9, 9, 11, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .surface-pill {
+            background-color: rgba(20, 20, 24, 0.88);
+            border-color: rgba(63, 63, 70, 0.65);
+            box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+        }
+        .tilt-card-inner {
+            transform: translateZ(16px);
+            transform-style: preserve-3d;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .tilt-sheen {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(9, 9, 11, 0.06), transparent 60%);
+        }
+        .dark .tilt-sheen {
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(250, 250, 250, 0.08), transparent 60%);
+        }
+        .tilt-card:hover .tilt-sheen {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-[#FAFAFA] text-[#09090B] dark:bg-[#09090B] dark:text-[#FAFAFA] font-sans antialiased selection:bg-[#09090B] selection:text-[#FAFAFA] dark:selection:bg-[#FAFAFA] dark:selection:text-[#09090B] transition-colors duration-200 bg-architectural-grid relative">
+
+    <!-- Interactive 3D Monochrome WebGL Canvas Background -->
+    <div id="three-bg-container" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+
+    <!-- 1. Top 2px Solid Black/White Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-transparent">
+        <div id="scroll-progress" class="h-full bg-[#09090B] dark:bg-[#FAFAFA] w-0 transition-all duration-75 ease-out"></div>
+    </div>
+
+    <!-- 2. Sticky Minimalist Glassmorphic Top Navbar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#FAFAFA]/85 dark:bg-[#09090B]/85 border-b border-[#E4E4E7] dark:border-[#27272A] transition-colors duration-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Monogram Logo -->
+            <a href="#about" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-8 h-8 rounded-md bg-[#09090B] dark:bg-[#FAFAFA] text-[#FAFAFA] dark:text-[#09090B] font-mono font-semibold text-xs flex items-center justify-center tracking-tighter">
+                    LEO
+                </div>
+                <span class="font-mono font-medium text-xs tracking-tight hidden sm:inline-block">Supawich Saard</span>
+            </a>
+
+            <!-- Desktop Smooth Scroll Links -->
+            <nav class="hidden md:flex items-center gap-1 p-1 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-white/60 dark:bg-zinc-950/60" aria-label="Main Navigation">
+                <a href="#about" data-nav="about" class="nav-link px-3 py-1 rounded-md text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">About</a>
+                <a href="#profile" data-nav="profile" class="nav-link px-3 py-1 rounded-md text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">Profile</a>
+                <a href="#projects" data-nav="projects" class="nav-link px-3 py-1 rounded-md text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">Projects</a>
+                <a href="#skills" data-nav="skills" class="nav-link px-3 py-1 rounded-md text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">Skills</a>
+                <a href="#experience" data-nav="experience" class="nav-link px-3 py-1 rounded-md text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">Experience</a>
+                <a href="#contact" data-nav="contact" class="nav-link px-3 py-1 rounded-md text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">Contact</a>
+            </nav>
+
+            <!-- Right Actions: Hand AI Mode, Theme Switcher & Resume Button -->
+            <div class="flex items-center gap-2">
+                <button id="hand-toggle" onclick="toggleHandTracking()" aria-label="Toggle AI Hand Tracking Mode" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#09090B] text-[#09090B] dark:text-[#FAFAFA] hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors text-xs font-mono">
+                    <span id="hand-toggle-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-600"></span>
+                    <i data-lucide="hand" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Hand AI</span>
+                </button>
+                <button id="theme-toggle" aria-label="Toggle Pure Light and Pitch Dark Mode" class="p-2 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#09090B] text-[#09090B] dark:text-[#FAFAFA] hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+                <button onclick="openResumeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-[#09090B] text-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B] hover:opacity-85 transition-opacity">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                    <span>Resume</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Horizontal Nav -->
+        <div class="flex md:hidden items-center justify-around border-t border-[#E4E4E7] dark:border-[#27272A] py-2 px-2 bg-[#FAFAFA]/90 dark:bg-[#09090B]/90 overflow-x-auto">
+            <a href="#about" data-nav="about" class="nav-link px-2.5 py-1 rounded text-[11px] font-mono text-zinc-500 dark:text-zinc-400">About</a>
+            <a href="#profile" data-nav="profile" class="nav-link px-2.5 py-1 rounded text-[11px] font-mono text-zinc-500 dark:text-zinc-400">Profile</a>
+            <a href="#projects" data-nav="projects" class="nav-link px-2.5 py-1 rounded text-[11px] font-mono text-zinc-500 dark:text-zinc-400">Projects</a>
+            <a href="#skills" data-nav="skills" class="nav-link px-2.5 py-1 rounded text-[11px] font-mono text-zinc-500 dark:text-zinc-400">Skills</a>
+            <a href="#experience" data-nav="experience" class="nav-link px-2.5 py-1 rounded text-[11px] font-mono text-zinc-500 dark:text-zinc-400">Experience</a>
+            <a href="#contact" data-nav="contact" class="nav-link px-2.5 py-1 rounded text-[11px] font-mono text-zinc-500 dark:text-zinc-400">Contact</a>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
+        
+        <!-- 3. HERO SECTION -->
+        <section id="about" class="min-h-[calc(100vh-4rem)] flex flex-col justify-center py-16 sm:py-24 relative">
+            <div class="max-w-3xl">
+                <!-- Monochrome Availability Pill -->
+
+                <!-- Bold Monochrome Typography -->
+                <h1 class="font-extrabold text-4xl sm:text-6xl lg:text-[64px] tracking-tight leading-[1.06] text-[#09090B] dark:text-[#FAFAFA] mb-6 reveal active delay-100">
+                    Supawich Saard.<br>
+                    <span class="text-zinc-500 dark:text-zinc-400 font-semibold">Full-Stack Developer &amp; AI Systems Builder.</span>
+                </h1>
+
+                <!-- Concise Developer Bio -->
+                <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl mb-10 reveal active delay-200">
+                    Information and Communication Technology (ICT) undergraduate passionate about Full-Stack Web Development, Software Engineering, and AI Workflow Automation. Experienced in building end-to-end academic and personal projects using modern web technologies and AI tools. Seeking an Internship in Software Development, Web Development, or AI to apply problem-solving skills, write clean code, and gain hands-on experience with real-world engineering teams.
+                </p>
+
+                <!-- Crisp Black & White Primary & Secondary Buttons -->
+                <div class="flex flex-wrap items-center gap-3.5 reveal active delay-300">
+                    <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-xs font-mono font-medium uppercase tracking-wider bg-[#09090B] text-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B] hover:opacity-85 transition-opacity">
+                        <span>Explore Work</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                    
+                    <button onclick="openResumeModal()" class="surface-pill inline-flex items-center gap-2 px-6 py-3 rounded-lg text-xs font-mono font-medium uppercase tracking-wider text-[#09090B] dark:text-[#FAFAFA] border hover:border-[#09090B] dark:hover:border-[#FAFAFA] transition-colors">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span>View Resume</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Minimalist Scroll Indicator -->
+            <a href="#profile" aria-label="Scroll down" class="hidden sm:flex flex-col items-center gap-1.5 absolute bottom-8 left-1/2 -translate-x-1/2 text-zinc-400 dark:text-zinc-600 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors animate-float">
+                <span class="text-[10px] font-mono uppercase tracking-[0.2em]">Scroll</span>
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+            </a>
+        </section>
+
+        <!-- 3.5. PERSONAL PROFILE & PHOTO SECTION -->
+        <section id="profile" class="py-20 sm:py-28 border-t border-[#E4E4E7] dark:border-[#27272A]">
+            <div class="mb-12 reveal">
+                <div class="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 mb-2">Identity</div>
+                <h2 class="font-bold text-3xl sm:text-4xl tracking-tight">Personal Profile</h2>
+            </div>
+
+            <div class="tilt-card relative rounded-xl border hover:border-[#09090B] dark:hover:border-[#FAFAFA] p-6 sm:p-10 reveal">
+                <div class="tilt-sheen"></div>
+                <div class="tilt-card-inner">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
+                        
+                        <!-- Left: Portrait Photo Frame -->
+                        <div class="md:col-span-5 lg:col-span-4">
+                            <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-zinc-950 group">
+                                <!-- Drop your photo as profile.jpg in the same folder, or change src -->
+                                <img
+                                    id="profile-photo"
+                                    src="profile.jpg"
+                                    alt="Supawich Saard (LEO) Portrait"
+                                    class="w-full h-full object-cover object-top group-hover:scale-[1.09] transition-transform duration-500 ease-out"
+                                    onerror="this.classList.add('hidden'); document.getElementById('profile-photo-fallback').classList.remove('hidden');"
+                                >
+
+                                <!-- Architectural Fallback Placeholder (shown when profile.jpg is not present yet) -->
+                                <div id="profile-photo-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-architectural-grid">
+                                    <div class="w-16 h-16 rounded-full border border-[#09090B] dark:border-[#FAFAFA] flex items-center justify-center mb-4 bg-white dark:bg-[#09090B]">
+                                        <i data-lucide="user" class="w-7 h-7 text-[#09090B] dark:text-[#FAFAFA]"></i>
+                                    </div>
+                                    <div class="font-mono text-xs font-semibold tracking-wider uppercase mb-1">Supawich Saard</div>
+                                    <p class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                                        วางไฟล์รูป <span class="text-[#09090B] dark:text-[#FAFAFA] font-medium">profile.jpg</span><br>ในโฟลเดอร์เดียวกับ index.html
+                                    </p>
+                                </div>
+
+                                <!-- Corner Technical Badges -->
+                                <div class="absolute bottom-3 right-3 px-2 py-0.5 rounded text-[10px] font-mono border border-white/20 bg-black/60 text-white backdrop-blur-sm">
+                                    ICT • MAHIDOL
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Personal Information & Quick Facts -->
+                        <div class="md:col-span-7 lg:col-span-8 flex flex-col justify-between h-full">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                    <div>
+                                        <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">Supawich Saard (Leo)</h3>
+                                        <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400 mt-1">ศุภวิชญ์ สะอาด • Full-Stack Developer &amp; AI Systems </p>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-zinc-950">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                        <span>Open to Intern</span>
+                                    </span>
+                                </div>
+
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
+                                    
+                                </p>
+
+                                <!-- Structured Personal Details Grid -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs mb-6">
+                                    <div class="p-3 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA]/80 dark:bg-zinc-950/70">
+                                        <div class="text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Nickname</div>
+                                        <div class="font-medium text-[#09090B] dark:text-[#FAFAFA]">Leo (ลีโอ)</div>
+                                    </div>
+                                    <div class="p-3 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA]/80 dark:bg-zinc-950/70">
+                                        <div class="text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Date of Birth / Age</div>
+                                        <div class="font-medium text-[#09090B] dark:text-[#FAFAFA]">14 09 2006 (20 yrs)</div>
+                                    </div>
+                                    <div class="p-3 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA]/80 dark:bg-zinc-950/70">
+                                        <div class="text-[10px] uppercase tracking-wider text-zinc-400 mb-1">University &amp; Major</div>
+                                        <div class="font-medium text-[#09090B] dark:text-[#FAFAFA]">Mahidol Univ. • B.Sc. DST (ICT)</div>
+                                    </div>
+                                    <div class="p-3 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA]/80 dark:bg-zinc-950/70">
+                                        <div class="text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Location</div>
+                                        <div class="font-medium text-[#09090B] dark:text-[#FAFAFA]">Samutsakorn, Thailand</div>
+                                    </div>
+                                    <div class="p-3 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA]/80 dark:bg-zinc-950/70">
+                                        <div class="text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Languages</div>
+                                        <div class="font-medium text-[#09090B] dark:text-[#FAFAFA]">Thai (Native), English (Normal)</div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+
+                            <!-- Interests & Quick Actions -->
+                            <div class="pt-4 border-t border-[#E4E4E7] dark:border-[#27272A] flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">Full-Stack Dev</span>
+                                    <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">AI Automation</span>
+                                    <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">Project Management</span>
+                                </div>
+                                <div class="flex items-center gap-2 font-mono text-xs">
+                                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#09090B] dark:hover:border-[#FAFAFA] transition-colors">
+                                        <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                                        <span>GitHub</span>
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/supawich-saard-325085454/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#09090B] dark:hover:border-[#FAFAFA] transition-colors">
+                                        <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                                        <span>LinkedIn</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SELECTED PROJECTS SECTION -->
+        <section id="projects" class="py-20 sm:py-28 border-t border-[#E4E4E7] dark:border-[#27272A]">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <div class="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 mb-2">Index</div>
+                    <h2 class="font-bold text-3xl sm:text-4xl tracking-tight">Selected Projects</h2>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="surface-pill flex flex-wrap items-center gap-1 p-1 rounded-lg border" role="tablist">
+                    <button onclick="filterProjects('all', this)" class="filter-btn active px-3 py-1.5 rounded-md text-xs font-mono bg-[#09090B] text-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B] transition-colors">All</button>
+                    <button onclick="filterProjects('fullstack', this)" class="filter-btn px-3 py-1.5 rounded-md text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">Full-Stack</button>
+                    <button onclick="filterProjects('ai', this)" class="filter-btn px-3 py-1.5 rounded-md text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">AI &amp; Automation</button>
+                    <button onclick="filterProjects('systems', this)" class="filter-btn px-3 py-1.5 rounded-md text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">Systems</button>
+                </div>
+            </div>
+
+            <!-- Monochrome Project Cards Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Project 1: Automated AI Video Pipeline -->
+                <article data-category="ai" class="project-card tilt-card relative group rounded-xl border p-6 flex flex-col justify-between hover:border-[#09090B] dark:hover:border-[#FAFAFA] reveal">
+                    <div class="tilt-sheen"></div>
+                    <div class="tilt-card-inner">
+                        <div>
+                            <!-- Minimalist Architectural Wireframe SVG Thumbnail -->
+                             <div class="w-full h-44 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] group-hover:scale-[1.05] transition-transform duration-500 ease-out overflow-hidden mb-6 bg-[#FAFAFA] dark:bg-zinc-950">
+                                <img src="n8n.png" alt="Project Preview" class="w-full h-full object-cover">
+                                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                                    <span>01. ORCHESTRATION GRAPH</span>
+                                    <span>LOCAL GPU</span>
+                                </div>
+                                
+                                <svg viewBox="0 0 320 72" class="w-full h-16 stroke-[#09090B] dark:stroke-[#FAFAFA] fill-none" stroke-width="1.25">
+                                    <rect x="8" y="16" width="76" height="40" rx="4" class="fill-white dark:fill-[#09090B]" />
+                                    <text x="46" y="34" text-anchor="middle" class="fill-[#09090B] dark:fill-[#FAFAFA] stroke-none text-[9px] font-mono">LOCAL LLM</text>
+                                    <text x="46" y="46" text-anchor="middle" class="fill-zinc-500 stroke-none text-[7px] font-mono">JSON Script</text>
+                                    
+                                    <line x1="84" y1="36" x2="122" y2="36" stroke-dasharray="3 2" />
+                                    <polygon points="122,33 127,36 122,39" class="fill-[#09090B] dark:fill-[#FAFAFA] stroke-none" />
+
+                                    <rect x="128" y="16" width="68" height="40" rx="4" class="fill-white dark:fill-[#09090B]" />
+                                    <text x="162" y="34" text-anchor="middle" class="fill-[#09090B] dark:fill-[#FAFAFA] stroke-none text-[9px] font-mono">n8n CORE</text>
+                                    <text x="162" y="46" text-anchor="middle" class="fill-zinc-500 stroke-none text-[7px] font-mono">Queue / API</text>
+
+                                    <line x1="196" y1="36" x2="230" y2="36" stroke-dasharray="3 2" />
+                                    <polygon points="230,33 235,36 230,39" class="fill-[#09090B] dark:fill-[#FAFAFA] stroke-none" />
+
+                                    <rect x="236" y="16" width="76" height="40" rx="4" class="fill-white dark:fill-[#09090B]" />
+                                    <text x="274" y="34" text-anchor="middle" class="fill-[#09090B] dark:fill-[#FAFAFA] stroke-none text-[9px] font-mono">COMFYUI</text>
+                                    <text x="274" y="46" text-anchor="middle" class="fill-zinc-500 stroke-none text-[7px] font-mono">MP4 Render</text>
+                                </svg>
+
+                                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                                    <span>AVG LATENCY: 42S</span>
+                                    <span>COST: $0.00 / RUN</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-2">
+                                <span>AI &amp; AUTOMATION</span>
+                                <span>2026</span>
+                            </div>
+                            <h3 class="font-bold text-xl tracking-tight mb-2.5">
+                                Automated AI Video Pipeline
+                            </h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                                Self-hosted media synthesis pipeline orchestrating n8n webhooks, local LLMs for structured script generation, and ComfyUI API nodes for automated video rendering.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">n8n</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">Local LLM</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">ComfyUI</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">Python</span>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-4 border-t border-[#E4E4E7] dark:border-[#27272A]">
+                                <button onclick="openCaseStudy('ai-pipeline')" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold hover:underline underline-offset-4">
+                                    <span>Detail</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <div class="flex items-center gap-3 text-xs font-mono text-zinc-500">
+                                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">GitHub</a>
+                                    <span>/</span>
+                                    <a href="#projects" onclick="openCaseStudy('ai-pipeline'); return false;" class="hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">Demo</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: Minimalist Streetwear E-Commerce Platform -->
+                <article data-category="fullstack" class="project-card tilt-card relative group rounded-xl border p-6 flex flex-col justify-between hover:border-[#09090B] dark:hover:border-[#FAFAFA] reveal delay-100">
+                    <div class="tilt-sheen"></div>
+                    <div class="tilt-card-inner">
+                        <div>
+                            <!-- Minimalist Architectural Wireframe SVG Thumbnail -->
+                            <div class="w-full h-44 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] group-hover:scale-[1.05] transition-transform duration-500 ease-out overflow-hidden mb-6 bg-[#FAFAFA] dark:bg-zinc-950">
+                                <img src="TuiDui_Home.png" alt="Project Preview" class="w-full h-full object-cover">
+                                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                                    <span>FIG 02. APPAREL LAYER STUDIO</span>
+                                    <span>REST + SQL</span>
+                                </div>
+
+                                <svg viewBox="0 0 320 72" class="w-full h-16 stroke-[#09090B] dark:stroke-[#FAFAFA] fill-none" stroke-width="1.25">
+                                    <path d="M52,14 L72,14 L84,24 L76,34 L68,28 L68,60 L36,60 L36,28 L28,34 L20,24 L32,14 Z" class="fill-white dark:fill-[#09090B]" />
+                                    <rect x="44" y="28" width="16" height="16" stroke-dasharray="2 2" />
+                                    
+                                    <rect x="112" y="14" width="196" height="46" rx="4" class="fill-white dark:fill-[#09090B]" />
+                                    <line x1="124" y1="26" x2="210" y2="26" />
+                                    <line x1="124" y1="36" x2="180" y2="36" class="stroke-zinc-400" />
+                                    <rect x="242" y="24" width="54" height="24" rx="2" class="fill-[#09090B] dark:fill-[#FAFAFA]" />
+                                    <text x="269" y="39" text-anchor="middle" class="fill-[#FAFAFA] dark:fill-[#09090B] stroke-none text-[8px] font-mono">SYNC SKU</text>
+                                </svg>
+
+                                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                                    <span>LIVE PNG CANVAS</span>
+                                    <span>JWT ADMIN RBAC</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-2">
+                                <span>FULL-STACK WEB</span>
+                                <span>2025</span>
+                            </div>
+                            <h3 class="font-bold text-xl tracking-tight mb-2.5">
+                                TuiDui Website For Selling A Custom Shirts
+                            </h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                                Full-stack apparel storefront with an interactive custom PNG graphic placement previewer, persistent shopping cart, and transactional admin inventory management.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">React</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">Node.js</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">Express</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">MySQL</span>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-4 border-t border-[#E4E4E7] dark:border-[#27272A]">
+                                <button onclick="openCaseStudy('streetwear')" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold hover:underline underline-offset-4">
+                                    <span>Detail</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <div class="flex items-center gap-3 text-xs font-mono text-zinc-500">
+                                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">GitHub</a>
+                                    <span>/</span>
+                                    <a href="#projects" onclick="openCaseStudy('streetwear'); return false;" class="hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">Demo</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: Smart Retail Food-Waste Reduction Platform -->
+                <article data-category="fullstack ai" class="project-card tilt-card relative group rounded-xl border p-6 flex flex-col justify-between hover:border-[#09090B] dark:hover:border-[#FAFAFA] reveal">
+                    <div class="tilt-sheen"></div>
+                    <div class="tilt-card-inner">
+                        <div>
+                            <!-- Minimalist Architectural Wireframe SVG Thumbnail -->
+                             <div class="w-full h-44 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] group-hover:scale-[1.05] transition-transform duration-500 ease-out overflow-hidden mb-6 bg-[#FAFAFA] dark:bg-zinc-950">
+                                <img src="test1.png" alt="Project Preview" class="w-full h-full object-cover">
+                                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                                    <span>FIG 03. DYNAMIC DECAY CURVE</span>
+                                    <span>-38% SHRINKAGE</span>
+                                </div>
+
+                                <svg viewBox="0 0 320 72" class="w-full h-16 stroke-[#09090B] dark:stroke-[#FAFAFA] fill-none" stroke-width="1.25">
+                                    <line x1="24" y1="60" x2="296" y2="60" class="stroke-zinc-400" />
+                                    <line x1="24" y1="12" x2="24" y2="60" class="stroke-zinc-400" />
+                                    <rect x="44" y="38" width="28" height="22" class="fill-zinc-200 dark:fill-zinc-800" />
+                                    <rect x="92" y="30" width="28" height="30" class="fill-zinc-300 dark:fill-zinc-700" />
+                                    <rect x="140" y="22" width="28" height="38" class="fill-zinc-400 dark:fill-zinc-600" />
+                                    <rect x="188" y="14" width="28" height="46" class="fill-[#09090B] dark:fill-[#FAFAFA]" />
+                                    <rect x="236" y="26" width="28" height="34" class="fill-zinc-300 dark:fill-zinc-700" />
+                                </svg>
+
+                                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                                    <span>EXPIRY-BASED PRICING</span>
+                                    <span>HACKATHON FINALIST</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-2">
+                                <span>HACKATHON • FULL-STACK</span>
+                                <span>2025</span>
+                            </div>
+                            <h3 class="font-bold text-xl tracking-tight mb-2.5">
+                                Smart Retail Food-Waste Reduction Platform
+                            </h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                                Dual-sided retail platform built in 48 hours that calculates dynamic markdowns on near-expiry groceries and dispatches real-time alerts to nearby consumers.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">React</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">Python</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">Tailwind CSS</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">REST API</span>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-4 border-t border-[#E4E4E7] dark:border-[#27272A]">
+                                <button onclick="openCaseStudy('food-waste')" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold hover:underline underline-offset-4">
+                                    <span>Detail</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <div class="flex items-center gap-3 text-xs font-mono text-zinc-500">
+                                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">GitHub</a>
+                                    <span>/</span>
+                                    <a href="#projects" onclick="openCaseStudy('food-waste'); return false;" class="hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">Demo</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4: Enterprise Network & Security Lab Architecture -->
+                <article data-category="systems" class="project-card tilt-card relative group rounded-xl border p-6 flex flex-col justify-between hover:border-[#09090B] dark:hover:border-[#FAFAFA] reveal delay-100">
+                    <div class="tilt-sheen"></div>
+                    <div class="tilt-card-inner">
+                        <div>
+                            <!-- Minimalist Architectural Wireframe SVG Thumbnail -->
+                             <div class="w-full h-44 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] group-hover:scale-[1.05] transition-transform duration-500 ease-out overflow-hidden mb-6 bg-[#FAFAFA] dark:bg-zinc-950">
+                                <img src="Ai_Plugin.png" alt="Project Preview" class="w-full h-full object-cover">
+                                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                                    <span>FIG 04. VLAN SEGMENTATION</span>
+                                    <span>192.168.10.0/26</span>
+                                </div>
+
+                                <svg viewBox="0 0 320 72" class="w-full h-16 stroke-[#09090B] dark:stroke-[#FAFAFA] fill-none" stroke-width="1.25">
+                                    <circle cx="160" cy="18" r="11" class="fill-white dark:fill-[#09090B]" />
+                                    <text x="160" y="21" text-anchor="middle" class="fill-[#09090B] dark:fill-[#FAFAFA] stroke-none text-[8px] font-mono">RTR</text>
+                                    
+                                    <line x1="150" y1="25" x2="76" y2="44" />
+                                    <line x1="170" y1="25" x2="244" y2="44" />
+
+                                    <rect x="36" y="44" width="80" height="20" rx="3" class="fill-white dark:fill-[#09090B]" />
+                                    <text x="76" y="57" text-anchor="middle" class="fill-[#09090B] dark:fill-[#FAFAFA] stroke-none text-[8px] font-mono">VLAN 10 • ADMIN</text>
+
+                                    <rect x="204" y="44" width="80" height="20" rx="3" class="fill-white dark:fill-[#09090B]" />
+                                    <text x="244" y="57" text-anchor="middle" class="fill-[#09090B] dark:fill-[#FAFAFA] stroke-none text-[8px] font-mono">VLAN 20 • STAFF</text>
+                                </svg>
+
+                                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                                    <span>SSHv2 + ACL HARDENED</span>
+                                    <span>WIRESHARK AUDITED</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-2">
+                                <span>SYSTEMS &amp; NETWORKING</span>
+                                <span>2025</span>
+                            </div>
+                            <h3 class="font-bold text-xl tracking-tight mb-2.5">
+                                Enterprise Network &amp; Security Lab Architecture
+                            </h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                                Multi-branch enterprise network simulation featuring VLSM IPv4 subnetting, inter-VLAN routing, hardened SSHv2 access, switch port security, and Wireshark traffic auditing.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">Packet Tracer</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">Wireshark</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">IPv4 / VLANs</span>
+                                <span class="px-2.5 py-1 rounded text-[11px] font-mono border border-[#E4E4E7] dark:border-[#27272A]">Linux</span>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-4 border-t border-[#E4E4E7] dark:border-[#27272A]">
+                                <button onclick="openCaseStudy('network-lab')" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold hover:underline underline-offset-4">
+                                    <span>Detail</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <div class="flex items-center gap-3 text-xs font-mono text-zinc-500">
+                                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">Configs</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 5. TECH STACK MATRIX (4-COLUMN GRID) -->
+        <section id="skills" class="py-20 sm:py-28 border-t border-[#E4E4E7] dark:border-[#27272A]">
+            <div class="mb-12 reveal">
+                <div class="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 mb-2">Capabilities</div>
+                <h2 class="font-bold text-3xl sm:text-4xl tracking-tight">Tech Stack Matrix</h2>
+            </div>
+
+            <div class="tilt-card relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border rounded-xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[#E4E4E7] dark:divide-[#27272A] reveal">
+                <div class="tilt-sheen"></div>
+                
+                <!-- Column 1: Frontend -->
+                <div class="p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <i data-lucide="layout" class="w-4 h-4"></i>
+                            <span class="font-mono text-[10px] text-zinc-400">01</span>
+                        </div>
+                        <h3 class="font-bold text-base mb-1">Frontend</h3>
+                        <p class="text-xs text-zinc-500 mb-5">Interfaces &amp; client state</p>
+                    </div>
+                    <ul class="space-y-2 text-xs font-mono">
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>React</span><span class="text-zinc-400">ES6+</span></li>
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>JavaScript</span><span class="text-zinc-400">DOM</span></li>
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>Tailwind CSS</span><span class="text-zinc-400">UI</span></li>
+                        <li class="flex items-center justify-between py-1"><span>HTML5 / CSS3</span><span class="text-zinc-400">A11y</span></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Backend -->
+                <div class="p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <i data-lucide="server" class="w-4 h-4"></i>
+                            <span class="font-mono text-[10px] text-zinc-400">02</span>
+                        </div>
+                        <h3 class="font-bold text-base mb-1">Backend</h3>
+                        <p class="text-xs text-zinc-500 mb-5">APIs, logic &amp; databases</p>
+                    </div>
+                    <ul class="space-y-2 text-xs font-mono">
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>Node.js / Express</span><span class="text-zinc-400">REST</span></li>
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>Python</span><span class="text-zinc-400">Scripts</span></li>
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>Java</span><span class="text-zinc-400">OOP</span></li>
+                        <li class="flex items-center justify-between py-1"><span>MySQL</span><span class="text-zinc-400">SQL</span></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: AI & Automation -->
+                <div class="p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <i data-lucide="cpu" class="w-4 h-4"></i>
+                            <span class="font-mono text-[10px] text-zinc-400">03</span>
+                        </div>
+                        <h3 class="font-bold text-base mb-1">AI &amp; Automation</h3>
+                        <p class="text-xs text-zinc-500 mb-5">Local workflows &amp; pipelines</p>
+                    </div>
+                    <ul class="space-y-2 text-xs font-mono">
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>n8n</span><span class="text-zinc-400">Webhooks</span></li>
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>ComfyUI</span><span class="text-zinc-400">Nodes</span></li>
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>Local LLMs</span><span class="text-zinc-400">JSON</span></li>
+                        <li class="flex items-center justify-between py-1"><span>Prompt Eng</span><span class="text-zinc-400">Eval</span></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Networking & Tools -->
+                <div class="p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <i data-lucide="terminal" class="w-4 h-4"></i>
+                            <span class="font-mono text-[10px] text-zinc-400">04</span>
+                        </div>
+                        <h3 class="font-bold text-base mb-1">Networking &amp; Tools</h3>
+                        <p class="text-xs text-zinc-500 mb-5">Infrastructure &amp; auditing</p>
+                    </div>
+                    <ul class="space-y-2 text-xs font-mono">
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>Git / GitHub</span><span class="text-zinc-400">CI</span></li>
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>Linux</span><span class="text-zinc-400">CLI</span></li>
+                        <li class="flex items-center justify-between py-1 border-b border-[#E4E4E7]/60 dark:border-[#27272A]/60"><span>Packet Tracer</span><span class="text-zinc-400">VLAN</span></li>
+                        <li class="flex items-center justify-between py-1"><span>Wireshark</span><span class="text-zinc-400">PCAP</span></li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. EXPERIENCE & EDUCATION TIMELINE -->
+        <section id="experience" class="py-20 sm:py-28 border-t border-[#E4E4E7] dark:border-[#27272A]">
+            <div class="mb-12 reveal">
+                <div class="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 mb-2">Chronology</div>
+                <h2 class="font-bold text-3xl sm:text-4xl tracking-tight">Experience &amp; Education</h2>
+            </div>
+
+            <!-- Framed Container Extended Beyond Timeline Track -->
+            <div class="tilt-card relative -mx-2 sm:-mx-4 rounded-xl border hover:border-[#09090B] dark:hover:border-[#FAFAFA] px-8 pt-10 pb-20 sm:px-12 sm:pt-14 sm:pb-28">
+                <div class="tilt-sheen"></div>
+                <!-- Scroll-Filled Vertical Timeline -->
+                <div id="timeline-container" class="relative pl-14 sm:pl-20 pb-10 max-w-3xl">
+                    <!-- Base Hairline Track -->
+                    <div style="top: 18px; bottom: 0;" class="absolute left-[11.5px] sm:left-[15.5px] w-[1px] bg-[#E4E4E7] dark:bg-[#27272A] z-0"></div>
+                    <!-- Dynamic Scroll Fill Solid Black/White Line -->
+                    <div id="timeline-progress-line" style="top: 18px; height: 0px;" class="absolute left-[11px] sm:left-[15px] w-[2px] bg-[#09090B] dark:bg-[#FAFAFA] z-0"></div>
+
+                    <!-- Milestones Wrapper (isolated from absolute lines so space-y-12 never shifts the progress bar) -->
+                    <div class="space-y-12">
+                        <!-- Milestone 1: Education -->
+                        <div class="relative">
+                            <span class="absolute -left-14 sm:-left-20 top-1.5 z-10 w-6 h-6 rounded-full bg-white dark:bg-[#09090B] border border-[#09090B] dark:border-[#FAFAFA] flex items-center justify-center">
+                                <span class="w-2 h-2 rounded-full bg-[#09090B] dark:bg-[#FAFAFA]"></span>
+                            </span>
+                            <div class="reveal">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+                                    <h3 class="font-bold text-lg">B.Sc. in Digital Science and Technology (DST)</h3>
+                                    <span class="font-mono text-xs px-2.5 py-0.5 rounded border border-[#E4E4E7] dark:border-[#27272A] w-fit">2024 — PRESENT</span>
+                                </div>
+                                <div class="text-xs font-mono text-zinc-500 mb-3">EDUCATION // FACULTY OF ICT, MAHIDOL UNIVERSITY</div>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Focusing on Data Structures &amp; Algorithms, Relational Database Systems, Computer Networks, and Software Engineering principles.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone 2: Hackathons -->
+                        <div class="relative">
+                            <span class="absolute -left-14 sm:-left-20 top-1.5 z-10 w-6 h-6 rounded-full bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-center">
+                                <span class="w-2 h-2 rounded-full bg-zinc-400 dark:bg-zinc-600"></span>
+                            </span>
+                            <div class="reveal delay-100">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+                                    <h3 class="font-bold text-lg">Full-Stack &amp; AI Hackathon Builder</h3>
+                                    <span class="font-mono text-xs px-2.5 py-0.5 rounded border border-[#E4E4E7] dark:border-[#27272A] w-fit">2025</span>
+                                </div>
+                                <div class="text-xs font-mono text-zinc-500 mb-3">HACKATHONS // SUSTAINABILITY &amp; TECH CHALLENGES</div>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Built end-to-end prototypes under 48-hour constraints, including a dynamic-pricing retail food-waste reduction platform. Led project management, backend API integration, and live technical demos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone 3: Academic Leadership -->
+                        <div class="relative">
+                            <span class="absolute -left-14 sm:-left-20 top-1.5 z-10 w-6 h-6 rounded-full bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-center">
+                                <span class="w-2 h-2 rounded-full bg-zinc-400 dark:bg-zinc-600"></span>
+                            </span>
+                            <div class="reveal delay-200">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+                                    <h3 class="font-bold text-lg">Lecturer Assistant — English 001 Prep Program</h3>
+                                    <span class="font-mono text-xs px-2.5 py-0.5 rounded border border-[#E4E4E7] dark:border-[#27272A] w-fit">2026</span>
+                                </div>
+                                <div class="text-xs font-mono text-zinc-500 mb-3">WORK &amp; ACTIVITIES // FACULTY OF ICT, MAHIDOL UNIVERSITY</div>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Assisted faculty lecturers in mentoring incoming freshmen during preparatory workshops, facilitating communication drills, and evaluating coursework.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone 4: Student Staff -->
+                        <div class="relative">
+                            <span class="absolute -left-14 sm:-left-20 top-1.5 z-10 w-6 h-6 rounded-full bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-center">
+                                <span class="w-2 h-2 rounded-full bg-zinc-400 dark:bg-zinc-600"></span>
+                            </span>
+                            <div class="reveal delay-300">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+                                    <h3 class="font-bold text-lg">Student Staff &amp; ICT Camp Coordinator</h3>
+                                    <span class="font-mono text-xs px-2.5 py-0.5 rounded border border-[#E4E4E7] dark:border-[#27272A] w-fit">2024 — 2026</span>
+                                </div>
+                                <div class="text-xs font-mono text-zinc-500 mb-3">LEADERSHIP // FACULTY OF ICT, MAHIDOL UNIVERSITY</div>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Coordinated technical lab readiness, student mentoring, and welfare operations for ICT Summer Camps and faculty open-house exhibitions.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT & FOOTER -->
+        <section id="contact" class="py-20 sm:py-28 border-t border-[#E4E4E7] dark:border-[#27272A]">
+            <div class="tilt-card relative rounded-xl border hover:border-[#09090B] dark:hover:border-[#FAFAFA] p-8 sm:p-12 reveal">
+                <div class="tilt-sheen"></div>
+                <div class="tilt-card-inner">
+                <div class="max-w-2xl">
+                    <div class="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 mb-2">Contact</div>
+                    <h2 class="font-bold text-3xl sm:text-4xl tracking-tight mb-4">
+                        Let's build something reliable.
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
+                        Open to Software Engineering, Full-Stack Development, AI Automation, and Project Management internship opportunities. Click below to copy my email address directly.
+                    </p>
+
+                    <!-- One-Click Copy Email & Social Links -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="copyEmail()" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-lg text-xs font-mono font-medium bg-[#09090B] text-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B] hover:opacity-85 transition-opacity">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copy Email: supawich.saard@devmail.io</span>
+                        </button>
+
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-lg text-xs font-mono border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#09090B] dark:hover:border-[#FAFAFA] transition-colors">
+                            <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                            <span>GitHub</span>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/supawich-saard-325085454/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-lg text-xs font-mono border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#09090B] dark:hover:border-[#FAFAFA] transition-colors">
+                            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!-- Minimalist Copyright Footer -->
+            <footer class="mt-14 pt-8 border-t border-[#E4E4E7] dark:border-[#27272A] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+                <div>© 2026 SUPAWICH SAARD (LEO). ALL RIGHTS RESERVED.</div>
+                <div class="flex items-center gap-4">
+                    <span>MONOCHROME // 3D WIREFRAME</span>
+                    <span>•</span>
+                    <a href="#about" class="hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">TOP ↑</a>
+                </div>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- AI HAND TRACKING HUD (Floating Bottom-Right when active) -->
+    <div id="hand-hud" class="hidden fixed bottom-5 right-5 z-40 w-60 rounded-xl border border-[#D4D4D8] dark:border-[#3F3F46] bg-white/95 dark:bg-[#141418]/95 backdrop-blur-md shadow-xl overflow-hidden font-mono">
+        <div class="px-3 py-2 border-b border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between text-[10px]">
+            <div class="flex items-center gap-1.5">
+                <span id="hand-status-dot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
+                <span id="hand-status-text" class="uppercase tracking-wider font-semibold">Initializing...</span>
+            </div>
+            <div class="flex items-center gap-1">
+                <button onclick="resetHandZoom()" title="Reset Zoom" class="px-1.5 py-0.5 rounded border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#09090B] dark:hover:border-[#FAFAFA] transition-colors">1.0x</button>
+                <button onclick="toggleHandTracking()" aria-label="Close Hand AI" class="p-0.5 text-zinc-500 hover:text-[#09090B] dark:hover:text-[#FAFAFA]">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mirrored Camera & Skeleton Canvas -->
+        <div class="relative w-full aspect-[4/3] bg-zinc-950 overflow-hidden">
+            <video id="hand-video" class="hidden" playsinline></video>
+            <canvas id="hand-canvas" width="240" height="180" class="w-full h-full block"></canvas>
+            <div id="hand-gesture-badge" class="absolute bottom-2 left-2 px-2 py-0.5 rounded text-[10px] bg-black/75 text-white border border-white/15 backdrop-blur-sm">
+                HOLD
+            </div>
+            <div id="hand-zoom-badge" class="absolute bottom-2 right-2 px-2 py-0.5 rounded text-[10px] bg-black/75 text-white border border-white/15 backdrop-blur-sm">
+                ZOOM 1.00x
+            </div>
+        </div>
+
+        <!-- Compact Gesture Guide -->
+        <div class="px-3 py-2 text-[10px] text-zinc-500 dark:text-zinc-400 space-y-0.5 border-t border-[#E4E4E7] dark:border-[#27272A]">
+            <div class="flex justify-between"><span>1 Finger + Pinch</span><span class="text-[#09090B] dark:text-[#FAFAFA]">Cursor / Click</span></div>
+            <div class="flex justify-between"><span>2 Fingers (✌️) Move</span><span class="text-[#09090B] dark:text-[#FAFAFA]">Scroll Page</span></div>
+            <div class="flex justify-between"><span>2-Hand Index ↔ Index</span><span class="text-[#09090B] dark:text-[#FAFAFA]">Zoom</span></div>
+        </div>
+    </div>
+
+    <!-- VIRTUAL HAND CURSOR (Visible when Hand AI mode is active) -->
+    <div id="hand-cursor" class="hidden fixed top-0 left-0 z-[70] pointer-events-none -translate-x-1/2 -translate-y-1/2 transition-transform duration-75 ease-out">
+        <div id="hand-cursor-ring" class="w-6 h-6 rounded-full border-2 border-[#09090B] dark:border-[#FAFAFA] bg-white/25 dark:bg-black/25 backdrop-blur-[1px] flex items-center justify-center transition-all duration-150 shadow-sm">
+            <div id="hand-cursor-dot" class="w-1.5 h-1.5 rounded-full bg-[#09090B] dark:bg-[#FAFAFA] transition-all duration-150"></div>
+        </div>
+    </div>
+
+    <!-- MINIMALIST TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[60] translate-y-16 opacity-0 pointer-events-none transition-all duration-200">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-lg bg-[#09090B] text-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B] border border-[#27272A] dark:border-[#E4E4E7] text-xs font-mono shadow-sm">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            <span id="toast-message">Copied to clipboard</span>
+        </div>
+    </div>
+
+    <!-- CASE STUDY MODAL -->
+    <div id="case-study-modal" class="modal-backdrop fixed inset-0 z-50 bg-[#09090B]/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'case-study-modal')">
+        <div class="modal-panel w-full max-w-2xl rounded-xl bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] overflow-hidden max-h-[88vh] flex flex-col">
+            <div class="px-6 py-4 border-b border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between">
+                <span id="modal-category" class="text-xs font-mono text-zinc-500 uppercase tracking-wider">Case Study</span>
+                <button onclick="closeModal('case-study-modal')" aria-label="Close modal" class="p-1.5 rounded-md text-zinc-500 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 overflow-y-auto space-y-6">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. INTERACTIVE RESUME PREVIEW MODAL -->
+    <div id="resume-modal" class="modal-backdrop fixed inset-0 z-50 bg-[#09090B]/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'resume-modal')">
+        <div class="modal-panel w-full max-w-2xl rounded-xl bg-white dark:bg-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="px-6 py-4 border-b border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span class="text-xs font-mono font-medium">Supawich_Saard_Resume_2026.pdf</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="printOrDownloadResume()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-medium bg-[#09090B] text-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B] hover:opacity-85 transition-opacity">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        <span>Print / PDF</span>
+                    </button>
+                    <button onclick="closeModal('resume-modal')" aria-label="Close resume preview" class="p-1.5 rounded-md text-zinc-500 hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Crisp Monochrome Resume Sheet -->
+            <div class="p-6 sm:p-8 overflow-y-auto bg-[#FAFAFA] dark:bg-zinc-950">
+                <div id="printable-resume-sheet" class="bg-white text-[#09090B] p-6 sm:p-8 rounded-lg border border-[#E4E4E7] space-y-5 text-left">
+                    <div class="border-b border-[#E4E4E7] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div>
+                            <h3 class="font-extrabold text-2xl tracking-tight">SUPAWICH SAARD (LEO)</h3>
+                            <p class="text-xs font-mono text-zinc-600">Full-Stack Developer &amp; AI Systems Builder</p>
+                        </div>
+                        <div class="text-[11px] font-mono text-zinc-600 sm:text-right">
+                            <div>supawich.saard@gmail.com</div>
+                            <div>github.com/bigboy10k</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-500 mb-1.5">Education</h4>
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span>B.Sc. in Digital Science and Technology (DST) — Mahidol University</span>
+                            <span class="font-mono text-zinc-500">2024 — Present</span>
+                        </div>
+                        <p class="text-xs text-zinc-600 mt-0.5">Faculty of Information and Communication Technology (ICT). Coursework: Data Structures, Relational Databases, Computer Networks, Software Engineering.</p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-500 mb-1.5">Technical Stack</h4>
+                        <p class="text-xs text-zinc-800 leading-relaxed">
+                            <strong>Frontend:</strong> React, JavaScript (ES6+), Tailwind CSS, HTML5/CSS3<br>
+                            <strong>Backend:</strong> Node.js, Express, Python, Java, MySQL<br>
+                            <strong>AI &amp; Systems:</strong> n8n, ComfyUI, Local LLMs, Linux, Git, Cisco Packet Tracer, Wireshark
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-500 mb-1.5">Selected Engineering Projects</h4>
+                        <ul class="text-xs text-zinc-800 space-y-2 list-disc pl-4">
+                            <li><strong>Automated AI Video Pipeline:</strong> Engineered a zero-API-cost local video synthesis pipeline using n8n, Local LLMs, and ComfyUI.</li>
+                            <li><strong>Minimalist Streetwear E-Commerce Platform:</strong> Built a React + Node.js + MySQL storefront with a live PNG apparel customizer and RBAC inventory dashboard.</li>
+                            <li><strong>Smart Retail Food-Waste Reduction Platform:</strong> Developed an expiry-based dynamic discounting platform during a 48-hour hackathon.</li>
+                            <li><strong>Enterprise Network &amp; Security Lab:</strong> Designed VLSM IPv4 subnets, inter-VLAN routing, SSHv2 hardening, and Wireshark packet audits.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-500 mb-1.5">Leadership &amp; Experience</h4>
+                        <ul class="text-xs text-zinc-800 space-y-1.5 list-disc pl-4">
+                            <li><strong>Lecturer Assistant (English 001 Prep Program):</strong> Mentored incoming freshmen and facilitated communication workshops at Faculty of ICT.</li>
+                            <li><strong>Student Staff &amp; ICT Camp Coordinator:</strong> Managed lab readiness, student mentoring, and welfare operations for student coding camps.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Global scroll & theme state for Three.js scene
+        let targetScrollRatio = 0;
+        let updateThreeThemeColors = null;
+
+        // 1. Theme Switcher (Default to Pure Crisp Light Mode #FAFAFA)
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+
+        if (localStorage.getItem('mono-theme') === 'dark') {
+            htmlEl.classList.add('dark');
+        } else {
+            htmlEl.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('mono-theme', isDark ? 'dark' : 'light');
+            if (typeof updateThreeThemeColors === 'function') {
+                updateThreeThemeColors(isDark);
+            }
+        });
+
+        // 2. Scroll Progress Bar, Active Nav Indicator & Timeline Fill
+        const progressBar = document.getElementById('scroll-progress');
+        const spatialTelemetry = document.getElementById('spatial-telemetry');
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const timelineContainer = document.getElementById('timeline-container');
+        const timelineFill = document.getElementById('timeline-progress-line');
+
+        function handleScroll() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollRatio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+            targetScrollRatio = scrollRatio;
+
+            progressBar.style.width = `${scrollRatio * 100}%`;
+            if (spatialTelemetry) {
+                spatialTelemetry.textContent = `3D.Z // ${(scrollRatio * 10).toFixed(2)}`;
+            }
+
+            // Active Section Highlight
+            let currentSection = 'about';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 160;
+                if (scrollTop >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                const target = link.getAttribute('data-nav');
+                if (target === currentSection) {
+                    link.classList.add('bg-[#09090B]', 'text-[#FAFAFA]', 'dark:bg-[#FAFAFA]', 'dark:text-[#09090B]');
+                    link.classList.remove('text-zinc-500', 'dark:text-zinc-400');
+                } else {
+                    link.classList.remove('bg-[#09090B]', 'text-[#FAFAFA]', 'dark:bg-[#FAFAFA]', 'dark:text-[#09090B]');
+                    link.classList.add('text-zinc-500', 'dark:text-zinc-400');
+                }
+            });
+
+            // Dynamic Solid Black/White Timeline Fill
+            if (timelineContainer && timelineFill) {
+                const rect = timelineContainer.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                const startOffset = windowHeight * 0.78;
+                const topAnchor = 18;
+                if (rect.top + topAnchor < startOffset) {
+                    const scrolledDistance = startOffset - (rect.top + topAnchor);
+                    const maxHeight = Math.max(rect.height - topAnchor, 0);
+                    const clampedHeight = Math.min(Math.max(scrolledDistance, 0), maxHeight);
+                    timelineFill.style.height = `${clampedHeight}px`;
+                } else {
+                    timelineFill.style.height = '0px';
+                }
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        // 3. Smooth Scroll-Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 4. Category Filter Tabs
+        function filterProjects(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-[#09090B]', 'text-[#FAFAFA]', 'dark:bg-[#FAFAFA]', 'dark:text-[#09090B]');
+                btn.classList.add('text-zinc-500', 'dark:text-zinc-400');
+            });
+            btnElement.classList.add('active', 'bg-[#09090B]', 'text-[#FAFAFA]', 'dark:bg-[#FAFAFA]', 'dark:text-[#09090B]');
+            btnElement.classList.remove('text-zinc-500', 'dark:text-zinc-400');
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                const cardCats = card.getAttribute('data-category').split(' ');
+                if (category === 'all' || cardCats.includes(category)) {
+                    card.style.display = 'flex';
+                    requestAnimationFrame(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                    });
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(10px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 180);
+                }
+            });
+        }
+
+        // 5. Detailed Case Study Modal Controller
+        const caseStudies = {
+            'ai-pipeline': {
+                category: 'AI & AUTOMATION ARCHITECTURE',
+                title: 'Automated AI Video Pipeline (n8n + Local LLM + ComfyUI)',
+                problem: 'Producing consistent short-form educational videos manually required hours of scripting, voiceover recording, visual asset generation, and timeline editing—while cloud AI APIs incurred high recurring token costs.',
+                solution: 'Engineered a fully local, event-driven automation workflow orchestrated by n8n. A webhook triggers a locally hosted LLM to generate structured JSON scripts and image prompts, which are dispatched to ComfyUI API endpoints for batch visual synthesis and automated assembly.',
+                architecture: [
+                    'Trigger & Queue: n8n webhook receives topic seed and manages execution state.',
+                    'Script & Prompt Engine: Local LLM outputs strict JSON scene breakdowns.',
+                    'Visual Synthesis: Python bridge submits workflow graphs to local ComfyUI GPU node.',
+                    'Post-Processing: Automated audio-video muxing and metadata output.'
+                ],
+                metrics: 'Reduced production time from 3 hours to ~42 seconds per clip with $0 recurring cloud API fees.'
+            },
+            'streetwear': {
+                category: 'FULL-STACK WEB APPLICATION',
+                title: 'Minimalist Streetwear E-Commerce Platform',
+                problem: 'Independent streetwear drops often rely on static product galleries that fail to let customers preview custom graphic placements before ordering.',
+                solution: 'Built a responsive React storefront paired with a Node.js/Express REST API and relational MySQL database. Integrated an interactive canvas layer allowing users to upload and position custom PNG artwork onto apparel blanks in real time.',
+                architecture: [
+                    'Frontend: React + Tailwind CSS with real-time PNG overlay positioning & cart state.',
+                    'Backend API: Node.js & Express with JWT role-based authentication.',
+                    'Database: Normalized MySQL schema tracking SKUs, stock reservations, and order statuses.',
+                    'Admin Panel: Live inventory management and order fulfillment dashboard.'
+                ],
+                metrics: 'Sub-100ms API response times with transactional stock locking to prevent overselling.'
+            },
+            'food-waste': {
+                category: 'HACKATHON PROTOTYPE • FULL-STACK',
+                title: 'Smart Retail Food-Waste Reduction Platform',
+                problem: 'Supermarkets discard edible food daily due to static pricing models and lack of real-time visibility into near-expiry inventory.',
+                solution: 'Created a dual-sided web platform during a 48-hour hackathon. Store managers scan expiring batches to trigger an automated dynamic markdown curve, pushing instant deal alerts to nearby consumers.',
+                architecture: [
+                    'Pricing Algorithm: Python microservice calculating decay-curve discounts based on hours-to-expiry.',
+                    'Merchant Dashboard: Batch expiry tracker and waste-reduction analytics.',
+                    'Consumer Feed: Location-filtered live deals with instant reservation codes.'
+                ],
+                metrics: 'Simulated a 38% reduction in perishable shrinkage while recovering 62% of near-expiry retail value.'
+            },
+            'network-lab': {
+                category: 'SYSTEMS & NETWORK SECURITY',
+                title: 'Enterprise Network & Security Lab Architecture',
+                problem: 'Flat network topologies expose internal administrative interfaces to broadcast storms and unauthorized lateral movement.',
+                solution: 'Designed and validated a segmented multi-branch enterprise topology in Cisco Packet Tracer using VLSM IPv4 subnetting, Router-on-a-Stick inter-VLAN routing, hardened SSHv2 management, and MAC sticky port security.',
+                architecture: [
+                    'Addressing: Custom VLSM IPv4 subnetting separating Admin, Staff, Guest, and Server VLANs.',
+                    'Access Control: Extended ACLs restricting inter-VLAN traffic to authorized ports.',
+                    'Hardening: Disabled Telnet in favor of encrypted SSHv2 and enforced switchport security.',
+                    'Verification: Captured and audited ICMP/TCP handshakes via Wireshark.'
+                ],
+                metrics: '100% packet delivery across authorized routes with verified isolation of restricted VLAN segments.'
+            }
+        };
+
+        function openCaseStudy(id) {
+            const data = caseStudies[id];
+            if (!data) return;
+
+            document.getElementById('modal-category').textContent = data.category;
+            document.getElementById('modal-body').innerHTML = `
+                <div>
+                    <h3 class="font-bold text-2xl tracking-tight mb-4">${data.title}</h3>
+                    <div class="p-4 rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-zinc-950 text-xs font-mono">
+                        <strong>OUTCOME:</strong> ${data.metrics}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-lg border border-[#E4E4E7] dark:border-[#27272A]">
+                        <div class="text-[11px] font-mono uppercase text-zinc-500 mb-1.5">01 / Problem</div>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${data.problem}</p>
+                    </div>
+                    <div class="p-4 rounded-lg border border-[#E4E4E7] dark:border-[#27272A]">
+                        <div class="text-[11px] font-mono uppercase text-zinc-500 mb-1.5">02 / Solution</div>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${data.solution}</p>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-[11px] font-mono uppercase text-zinc-500 mb-2.5">03 / System Architecture</div>
+                    <ul class="space-y-2">
+                        ${data.architecture.map(step => `
+                            <li class="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#09090B] dark:bg-[#FAFAFA] mt-2 shrink-0"></span>
+                                <span>${step}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('case-study-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openResumeModal() {
+            document.getElementById('resume-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnBackdrop(event, modalId) {
+            if (event.target.id === modalId) {
+                closeModal(modalId);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal('case-study-modal');
+                closeModal('resume-modal');
+            }
+        });
+
+        // 6. One-Click Copy Email & Minimalist Toast
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-16', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-16', 'opacity-0');
+            }, 2800);
+        }
+
+        function copyEmail() {
+            const email = 'supawich.saard@devmail.io';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            
+            showToast('Email copied: supawich.saard@devmail.io');
+        }
+
+        // 7. Print / Save Resume PDF
+        function printOrDownloadResume() {
+            showToast('Opening print / PDF dialog...');
+            setTimeout(() => {
+                window.print();
+            }, 300);
+        }
+
+        // 8. 3D Perspective Tilt Physics for Project Cards & Tech Matrix
+        function init3DTiltCards() {
+            const cards = document.querySelectorAll('.tilt-card');
+            cards.forEach(card => {
+                const sheen = card.querySelector('.tilt-sheen');
+                card.addEventListener('mouseenter', () => {
+                    card.style.transitionDelay = '0ms';
+                });
+
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -4.5;
+                    const rotateY = ((x - centerX) / centerX) * 4.5;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
+
+                    if (sheen) {
+                        sheen.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+                        sheen.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+                    }
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+        }
+
+        // 9. Interactive Three.js 3D Monochrome Architectural Scene
+        function initThreeScene() {
+            if (typeof THREE === 'undefined') return;
+            const container = document.getElementById('three-bg-container');
+            if (!container) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 0, 14);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Master group for scroll & mouse choreography
+            const masterGroup = new THREE.Group();
+            masterGroup.position.set(3.2, 0.2, 0);
+            scene.add(masterGroup);
+
+            // Outer Architectural Icosahedron Wireframe
+            const outerGeo = new THREE.IcosahedronGeometry(3.1, 1);
+            const outerEdges = new THREE.EdgesGeometry(outerGeo);
+            const outerMat = new THREE.LineBasicMaterial({ color: 0x09090B, transparent: true, opacity: 0.16 });
+            const outerMesh = new THREE.LineSegments(outerEdges, outerMat);
+            masterGroup.add(outerMesh);
+
+            // Inner Octahedron Core Wireframe
+            const innerGeo = new THREE.OctahedronGeometry(1.75, 0);
+            const innerEdges = new THREE.EdgesGeometry(innerGeo);
+            const innerMat = new THREE.LineBasicMaterial({ color: 0x09090B, transparent: true, opacity: 0.28 });
+            const innerMesh = new THREE.LineSegments(innerEdges, innerMat);
+            masterGroup.add(innerMesh);
+
+            // Orbital Precision Rings
+            const ring1Geo = new THREE.RingGeometry(4.1, 4.12, 64);
+            const ring1Mat = new THREE.MeshBasicMaterial({ color: 0x09090B, side: THREE.DoubleSide, transparent: true, opacity: 0.14 });
+            const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
+            ring1.rotation.x = Math.PI / 2.4;
+            masterGroup.add(ring1);
+
+            const ring2Geo = new THREE.RingGeometry(4.8, 4.815, 64);
+            const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x09090B, side: THREE.DoubleSide, transparent: true, opacity: 0.09 });
+            const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+            ring2.rotation.y = Math.PI / 3;
+            masterGroup.add(ring2);
+
+            // Orbital Spatial Nodes (Particles)
+            const particleCount = 110;
+            const particleGeo = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount; i++) {
+                const radius = 3.8 + Math.random() * 4.5;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos((Math.random() * 2) - 1);
+                positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+                positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+                positions[i * 3 + 2] = radius * Math.cos(phi);
+            }
+            particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const particleMat = new THREE.PointsMaterial({ color: 0x09090B, size: 0.06, transparent: true, opacity: 0.35 });
+            const particles = new THREE.Points(particleGeo, particleMat);
+            masterGroup.add(particles);
+
+            // 3D Architectural Perspective Floor Grid
+            const gridHelper = new THREE.GridHelper(36, 36, 0x09090B, 0x09090B);
+            gridHelper.position.y = -5.5;
+            gridHelper.material.transparent = true;
+            gridHelper.material.opacity = 0.07;
+            scene.add(gridHelper);
+
+            // Dynamic Theme Color Sync (Pure Black #09090B <-> Pure White #FAFAFA)
+            updateThreeThemeColors = (isDark) => {
+                const hex = isDark ? 0xFAFAFA : 0x09090B;
+                outerMat.color.setHex(hex);
+                innerMat.color.setHex(hex);
+                ring1Mat.color.setHex(hex);
+                ring2Mat.color.setHex(hex);
+                particleMat.color.setHex(hex);
+                gridHelper.material.color.setHex(hex);
+
+                outerMat.opacity = isDark ? 0.18 : 0.15;
+                innerMat.opacity = isDark ? 0.32 : 0.25;
+                ring1Mat.opacity = isDark ? 0.16 : 0.13;
+                ring2Mat.opacity = isDark ? 0.10 : 0.08;
+                particleMat.opacity = isDark ? 0.42 : 0.32;
+                gridHelper.material.opacity = isDark ? 0.08 : 0.06;
+            };
+
+            updateThreeThemeColors(htmlEl.classList.contains('dark'));
+
+            // Mouse tracking state
+            let mouseX = 0;
+            let mouseY = 0;
+            let currentScroll = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            });
+
+            // Smooth 60fps Animation Loop
+            const clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsed = clock.getElapsedTime();
+
+                // Smoothly interpolate scroll progress
+                currentScroll += (targetScrollRatio - currentScroll) * 0.07;
+
+                // Continuous idle rotation + scroll-driven 3D choreography
+                outerMesh.rotation.y = elapsed * 0.12 + currentScroll * Math.PI * 2.2;
+                outerMesh.rotation.x = elapsed * 0.07 + currentScroll * Math.PI * 1.1;
+
+                innerMesh.rotation.y = -elapsed * 0.22 - currentScroll * Math.PI * 3.0;
+                innerMesh.rotation.z = elapsed * 0.15;
+
+                ring1.rotation.z = elapsed * 0.1;
+                ring2.rotation.x = Math.PI / 3 + Math.sin(elapsed * 0.3) * 0.15;
+                particles.rotation.y = elapsed * 0.04 + currentScroll * 1.5;
+
+                // Use hand-tracking coordinates when Hand AI mode is active, otherwise mouse
+                const inputX = (window.handState && window.handState.active) ? window.handState.x : mouseX;
+                const inputY = (window.handState && window.handState.active) ? window.handState.y : mouseY;
+                const targetCamZ = (window.handState && window.handState.active) ? (14 / window.handState.zoom) : 14;
+
+                // Shift 3D object across viewport and depth as user scrolls through sections
+                const responsiveOffsetX = window.innerWidth < 768 ? 0 : Math.cos(currentScroll * Math.PI) * 3.2;
+                masterGroup.position.x += (responsiveOffsetX + inputX * 0.6 - masterGroup.position.x) * 0.06;
+                masterGroup.position.y += (Math.sin(currentScroll * Math.PI * 2) * 0.8 + inputY * 0.5 - masterGroup.position.y) * 0.06;
+                masterGroup.position.z = Math.sin(currentScroll * Math.PI) * 2.4;
+
+                // Subtle camera parallax, zoom & floor grid motion
+                camera.position.x += (inputX * 0.8 - camera.position.x) * 0.05;
+                camera.position.y += (inputY * 0.5 - camera.position.y) * 0.05;
+                camera.position.z += (targetCamZ - camera.position.z) * 0.08;
+                camera.lookAt(0, 0, 0);
+
+                gridHelper.position.z = (currentScroll * 8) % 2;
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+        }
+
+        // 10. AI Hand-Tracking Mode (MediaPipe Hands — Flick Scroll, 2-Hand Zoom & Virtual Cursor Click)
+        window.handState = {
+            active: false,
+            x: 0,
+            y: 0,
+            zoom: 1
+        };
+
+        let handMediaStream = null;
+        let handInstance = null;
+        let handRafId = null;
+        let handScriptPromise = null;
+        let smoothedZoom = 1;
+        let smoothedX = 0;
+        let smoothedY = 0;
+
+        // Virtual Cursor, Pinch Click & 2-Finger Scroll state
+        let cursorX = window.innerWidth / 2;
+        let cursorY = window.innerHeight / 2;
+        let isPinching = false;
+        let lastClickTime = 0;
+        let prevScrollY = null;
+        let scrollModeFrames = 0;
+        let twoHandFrames = 0;
+        let activeBadgeText = 'CURSOR';
+        let activeBadgeUntil = 0;
+        let isSendingFrame = false;
+
+        // Two-hand Zoom anchor state
+        let twoHandAnchorDist = null;
+        let twoHandAnchorZoom = 1;
+
+        // Virtual Hover state for 3D Tilt Cards & Profile Photo
+        let activeTiltCard = null;
+        let activePhotoEl = null;
+
+        function updateVirtualHover(x, y, hoveredEl) {
+            const tiltCard = hoveredEl ? hoveredEl.closest('.tilt-card') : null;
+            if (activeTiltCard && activeTiltCard !== tiltCard) {
+                activeTiltCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                const oldSheen = activeTiltCard.querySelector('.tilt-sheen');
+                if (oldSheen) oldSheen.style.opacity = '';
+                activeTiltCard = null;
+            }
+            if (tiltCard) {
+                activeTiltCard = tiltCard;
+                const rect = tiltCard.getBoundingClientRect();
+                const lx = x - rect.left;
+                const ly = y - rect.top;
+                const cx = rect.width / 2;
+                const cy = rect.height / 2;
+                const rotateX = ((ly - cy) / cy) * -4.5;
+                const rotateY = ((lx - cx) / cx) * 4.5;
+                tiltCard.style.transitionDelay = '0ms';
+                tiltCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
+                const sheen = tiltCard.querySelector('.tilt-sheen');
+                if (sheen) {
+                    sheen.style.setProperty('--mouse-x', `${(lx / rect.width) * 100}%`);
+                    sheen.style.setProperty('--mouse-y', `${(ly / rect.height) * 100}%`);
+                    sheen.style.opacity = '1';
+                }
+            }
+
+            // Also zoom profile photo if virtual cursor hovers over it
+            const photoEl = hoveredEl && (hoveredEl.id === 'profile-photo' ? hoveredEl : hoveredEl.querySelector?.('#profile-photo'));
+            if (activePhotoEl && activePhotoEl !== photoEl) {
+                activePhotoEl.style.transform = '';
+                activePhotoEl = null;
+            }
+            if (photoEl) {
+                activePhotoEl = photoEl;
+                photoEl.style.transform = 'scale(1.12)';
+            }
+        }
+
+        function clearVirtualHover() {
+            updateVirtualHover(0, 0, null);
+        }
+
+        function isFingerExtended(landmarks, tipIdx, pipIdx, factor = 1.10) {
+            const wrist = landmarks[0];
+            const tip = landmarks[tipIdx];
+            const pip = landmarks[pipIdx];
+            const dTip = Math.hypot(tip.x - wrist.x, tip.y - wrist.y);
+            const dPip = Math.hypot(pip.x - wrist.x, pip.y - wrist.y);
+            return dTip > dPip * factor;
+        }
+
+        function triggerVirtualClick(target, x, y) {
+            if (!target) return;
+            const opts = { bubbles: true, cancelable: true, view: window, clientX: x, clientY: y };
+            target.dispatchEvent(new MouseEvent('mousedown', opts));
+            target.dispatchEvent(new MouseEvent('mouseup', opts));
+            if (typeof target.click === 'function') {
+                target.click();
+            } else {
+                target.dispatchEvent(new MouseEvent('click', opts));
+            }
+        }
+
+        const HAND_CONNECTIONS = [
+            [0,1],[1,2],[2,3],[3,4],
+            [0,5],[5,6],[6,7],[7,8],
+            [5,9],[9,10],[10,11],[11,12],
+            [9,13],[13,14],[14,15],[15,16],
+            [13,17],[17,18],[18,19],[19,20],
+            [0,17]
+        ];
+
+        function loadMediaPipeHands() {
+            if (typeof Hands !== 'undefined') return Promise.resolve();
+            if (handScriptPromise) return handScriptPromise;
+            handScriptPromise = new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js';
+                script.crossOrigin = 'anonymous';
+                script.onload = resolve;
+                script.onerror = () => reject(new Error('Failed to load MediaPipe Hands'));
+                document.head.appendChild(script);
+            });
+            return handScriptPromise;
+        }
+
+        function setHandButtonUI(isActive) {
+            const btn = document.getElementById('hand-toggle');
+            const dot = document.getElementById('hand-toggle-dot');
+            if (!btn || !dot) return;
+
+            if (isActive) {
+                btn.classList.add('bg-[#09090B]', 'text-[#FAFAFA]', 'dark:bg-[#FAFAFA]', 'dark:text-[#09090B]');
+                btn.classList.remove('bg-white', 'dark:bg-[#09090B]', 'text-[#09090B]', 'dark:text-[#FAFAFA]');
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+            } else {
+                btn.classList.remove('bg-[#09090B]', 'text-[#FAFAFA]', 'dark:bg-[#FAFAFA]', 'dark:text-[#09090B]');
+                btn.classList.add('bg-white', 'dark:bg-[#09090B]', 'text-[#09090B]', 'dark:text-[#FAFAFA]');
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-600';
+            }
+        }
+
+        function applyPageZoom(zoomValue) {
+            const mainEl = document.querySelector('main');
+            if (mainEl) {
+                mainEl.style.zoom = zoomValue.toFixed(3);
+            }
+            const zoomBadge = document.getElementById('hand-zoom-badge');
+            if (zoomBadge) {
+                zoomBadge.textContent = `ZOOM ${zoomValue.toFixed(2)}x`;
+            }
+        }
+
+        function resetHandZoom() {
+            smoothedZoom = 1;
+            twoHandAnchorDist = null;
+            twoHandAnchorZoom = 1;
+            window.handState.zoom = 1;
+            applyPageZoom(1);
+        }
+
+        function updateVirtualCursor(x, y, pinching, isHoveringClickable) {
+            const cursor = document.getElementById('hand-cursor');
+            const ring = document.getElementById('hand-cursor-ring');
+            const dot = document.getElementById('hand-cursor-dot');
+            if (!cursor || !ring || !dot) return;
+
+            cursor.classList.remove('hidden');
+            cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+
+            if (pinching) {
+                ring.classList.add('scale-75', 'border-emerald-500', 'bg-emerald-500/20');
+                ring.classList.remove('scale-125');
+                dot.classList.add('bg-emerald-500', 'scale-125');
+            } else if (isHoveringClickable) {
+                ring.classList.add('scale-125', 'border-emerald-400');
+                ring.classList.remove('scale-75', 'border-emerald-500', 'bg-emerald-500/20');
+                dot.classList.remove('bg-emerald-500', 'scale-125');
+            } else {
+                ring.classList.remove('scale-75', 'scale-125', 'border-emerald-400', 'border-emerald-500', 'bg-emerald-500/20');
+                dot.classList.remove('bg-emerald-500', 'scale-125');
+            }
+        }
+
+        function hideVirtualCursor() {
+            const cursor = document.getElementById('hand-cursor');
+            if (cursor) cursor.classList.add('hidden');
+        }
+
+        function drawHandHud(video, allHands) {
+            const canvas = document.getElementById('hand-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.save();
+            ctx.clearRect(0, 0, w, h);
+
+            // Mirrored monochrome camera feed
+            ctx.translate(w, 0);
+            ctx.scale(-1, 1);
+            ctx.filter = 'grayscale(100%) contrast(1.15) brightness(0.75)';
+            ctx.drawImage(video, 0, 0, w, h);
+            ctx.filter = 'none';
+            ctx.restore();
+
+            if (!allHands || allHands.length === 0) return;
+
+            // Draw each detected hand
+            allHands.forEach((landmarks) => {
+                ctx.strokeStyle = 'rgba(250, 250, 250, 0.85)';
+                ctx.lineWidth = 1.5;
+                HAND_CONNECTIONS.forEach(([a, b]) => {
+                    const pa = landmarks[a];
+                    const pb = landmarks[b];
+                    ctx.beginPath();
+                    ctx.moveTo((1 - pa.x) * w, pa.y * h);
+                    ctx.lineTo((1 - pb.x) * w, pb.y * h);
+                    ctx.stroke();
+                });
+
+                landmarks.forEach((pt, idx) => {
+                    ctx.fillStyle = (idx === 4 || idx === 8) ? '#10B981' : '#FAFAFA';
+                    ctx.beginPath();
+                    ctx.arc((1 - pt.x) * w, pt.y * h, (idx === 8) ? 3.5 : 2, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            });
+
+            // If 2 hands detected, draw Index-to-Index zoom line
+            if (allHands.length === 2) {
+                const i1 = allHands[0][8];
+                const i2 = allHands[1][8];
+                ctx.strokeStyle = '#10B981';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([4, 3]);
+                ctx.beginPath();
+                ctx.moveTo((1 - i1.x) * w, i1.y * h);
+                ctx.lineTo((1 - i2.x) * w, i2.y * h);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+        }
+
+        function onHandResults(results) {
+            if (!window.handState.active) return;
+
+            const video = document.getElementById('hand-video');
+            const statusDot = document.getElementById('hand-status-dot');
+            const statusText = document.getElementById('hand-status-text');
+            const gestureBadge = document.getElementById('hand-gesture-badge');
+
+            const allHands = results.multiHandLandmarks || [];
+            drawHandHud(video, allHands);
+
+            if (allHands.length === 0) {
+                statusDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                statusText.textContent = 'Show Hand';
+                gestureBadge.textContent = 'NO HAND';
+                prevScrollY = null;
+                scrollModeFrames = 0;
+                twoHandFrames = 0;
+                twoHandAnchorDist = null;
+                isPinching = false;
+                hideVirtualCursor();
+                clearVirtualHover();
+                return;
+            }
+
+            const now = performance.now();
+
+            // CASE A: TWO HANDS -> Debounced Index-to-Index Zoom (requires 3 consecutive frames)
+            if (allHands.length === 2) {
+                twoHandFrames++;
+                scrollModeFrames = 0;
+                prevScrollY = null;
+
+                if (twoHandFrames >= 3) {
+                    statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+                    statusText.textContent = '2-Hand Zoom';
+                    gestureBadge.textContent = 'ZOOM ↔';
+                    hideVirtualCursor();
+                    clearVirtualHover();
+                    isPinching = false;
+
+                    const i1 = allHands[0][8];
+                    const i2 = allHands[1][8];
+                    const dist = Math.hypot(i1.x - i2.x, i1.y - i2.y);
+
+                    if (twoHandAnchorDist === null) {
+                        twoHandAnchorDist = Math.max(0.06, dist);
+                        twoHandAnchorZoom = smoothedZoom;
+                    } else {
+                        const targetZoom = Math.max(0.75, Math.min(1.50, twoHandAnchorZoom * (dist / twoHandAnchorDist)));
+                        smoothedZoom += (targetZoom - smoothedZoom) * 0.18;
+                        window.handState.zoom = smoothedZoom;
+                        applyPageZoom(smoothedZoom);
+                    }
+                    return;
+                }
+            } else {
+                twoHandFrames = 0;
+                twoHandAnchorDist = null;
+            }
+
+            // CASE B: ONE HAND -> Separate 2-Finger Scroll vs 1-Finger Cursor + Pinch Click
+            const landmarks = allHands[0];
+            statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+            statusText.textContent = 'Tracking';
+
+            const palm = landmarks[9];
+            const indexTip = landmarks[8];
+            const thumbTip = landmarks[4];
+
+            // 1. Smooth 3D Parallax
+            const mirroredX = (1 - palm.x) * 2 - 1;
+            const normY = -(palm.y * 2 - 1);
+            smoothedX += (mirroredX - smoothedX) * 0.16;
+            smoothedY += (normY - smoothedY) * 0.16;
+            window.handState.x = smoothedX;
+            window.handState.y = smoothedY;
+
+            // Check finger states (Index + Middle up & Ring curled = 2-Finger Scroll)
+            const indexUp = isFingerExtended(landmarks, 8, 6, 1.08);
+            const middleUp = isFingerExtended(landmarks, 12, 10, 1.12);
+            const ringUp = isFingerExtended(landmarks, 16, 14, 1.12);
+            const isScrollGesture = indexUp && middleUp && !ringUp;
+
+            if (isScrollGesture) {
+                scrollModeFrames++;
+                isPinching = false;
+                if (scrollModeFrames >= 2) {
+                    hideVirtualCursor();
+                    clearVirtualHover();
+                    if (prevScrollY !== null) {
+                        const dyPx = (palm.y - prevScrollY) * window.innerHeight;
+                        if (Math.abs(dyPx) > 2.5) {
+                            window.scrollBy({ top: -dyPx * 1.85, behavior: 'instant' });
+                            gestureBadge.textContent = dyPx < 0 ? 'SCROLL ▼' : 'SCROLL ▲';
+                        } else {
+                            gestureBadge.textContent = 'SCROLL HOLD';
+                        }
+                    } else {
+                        gestureBadge.textContent = 'SCROLL READY';
+                    }
+                    prevScrollY = palm.y;
+                    return;
+                }
+            } else {
+                scrollModeFrames = 0;
+                prevScrollY = null;
+            }
+
+            // 2. Virtual Cursor (with deadzone stabilization to stop shaking)
+            const mapCoord = (val) => Math.max(0, Math.min(1, (val - 0.14) / 0.72));
+            const targetCursorX = mapCoord(1 - indexTip.x) * window.innerWidth;
+            const targetCursorY = mapCoord(indexTip.y) * window.innerHeight;
+            const moveDist = Math.hypot(targetCursorX - cursorX, targetCursorY - cursorY);
+
+            if (!isPinching && moveDist > 4) {
+                const alpha = moveDist > 45 ? 0.36 : 0.20;
+                cursorX += (targetCursorX - cursorX) * alpha;
+                cursorY += (targetCursorY - cursorY) * alpha;
+            }
+
+            const hoveredEl = document.elementFromPoint(cursorX, cursorY);
+            const clickableEl = hoveredEl ? hoveredEl.closest('a, button, [role="tab"], [onclick], input, select') : null;
+            updateVirtualHover(cursorX, cursorY, hoveredEl);
+
+            // 3. Dedicated Pinch-to-Click (Thumb Tip 4 <-> Index Tip 8)
+            const handScale = Math.hypot(landmarks[0].x - palm.x, landmarks[0].y - palm.y) || 0.15;
+            const pinchRatio = Math.hypot(thumbTip.x - indexTip.x, thumbTip.y - indexTip.y) / handScale;
+
+            if (!isPinching && pinchRatio < 0.58 && (now - lastClickTime > 400)) {
+                isPinching = true;
+                lastClickTime = now;
+                triggerVirtualClick(clickableEl || hoveredEl, cursorX, cursorY);
+                activeBadgeText = 'CLICK!';
+                activeBadgeUntil = now + 450;
+            } else if (isPinching && pinchRatio > 0.68) {
+                isPinching = false;
+            }
+
+            updateVirtualCursor(cursorX, cursorY, isPinching, Boolean(clickableEl));
+
+            if (now < activeBadgeUntil) {
+                gestureBadge.textContent = activeBadgeText;
+            } else {
+                gestureBadge.textContent = clickableEl ? 'TARGET' : 'CURSOR';
+            }
+        }
+
+        function stopHandTracking() {
+            window.handState.active = false;
+            if (handRafId) {
+                cancelAnimationFrame(handRafId);
+                handRafId = null;
+            }
+            if (handMediaStream) {
+                handMediaStream.getTracks().forEach(track => track.stop());
+                handMediaStream = null;
+            }
+            const video = document.getElementById('hand-video');
+            if (video) video.srcObject = null;
+
+            const hud = document.getElementById('hand-hud');
+            if (hud) hud.classList.add('hidden');
+
+            hideVirtualCursor();
+            clearVirtualHover();
+            prevScrollY = null;
+            scrollModeFrames = 0;
+            twoHandFrames = 0;
+            isPinching = false;
+            isSendingFrame = false;
+            resetHandZoom();
+            setHandButtonUI(false);
+        }
+
+        async function toggleHandTracking() {
+            if (window.handState.active) {
+                stopHandTracking();
+                showToast('Hand AI Mode disabled');
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('Camera API unavailable (requires HTTPS or localhost)');
+                return;
+            }
+
+            const hud = document.getElementById('hand-hud');
+            const statusDot = document.getElementById('hand-status-dot');
+            const statusText = document.getElementById('hand-status-text');
+
+            hud.classList.remove('hidden');
+            statusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+            statusText.textContent = 'Loading AI...';
+            setHandButtonUI(true);
+
+            try {
+                await loadMediaPipeHands();
+                handMediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { width: 320, height: 240, facingMode: 'user' },
+                    audio: false
+                });
+
+                const video = document.getElementById('hand-video');
+                video.srcObject = handMediaStream;
+                await video.play();
+
+                if (!handInstance) {
+                    handInstance = new Hands({
+                        locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+                    });
+                    handInstance.setOptions({
+                        maxNumHands: 2,
+                        modelComplexity: 1,
+                        minDetectionConfidence: 0.72,
+                        minTrackingConfidence: 0.7
+                    });
+                    handInstance.onResults(onHandResults);
+                }
+
+                window.handState.active = true;
+                showToast('Hand AI active — ✌️: Scroll, 2-Hand: Zoom, Pinch: Click');
+
+                const processFrame = async () => {
+                    if (!window.handState.active) return;
+                    if (video.readyState >= 2 && !isSendingFrame) {
+                        isSendingFrame = true;
+                        try {
+                            await handInstance.send({ image: video });
+                        } finally {
+                            isSendingFrame = false;
+                        }
+                    }
+                    handRafId = requestAnimationFrame(processFrame);
+                };
+                processFrame();
+            } catch (err) {
+                console.error('Hand AI error:', err);
+                stopHandTracking();
+                showToast('Camera permission denied or AI failed to load');
+            }
+        }
+
+        window.addEventListener('load', () => {
+            init3DTiltCards();
+            initThreeScene();
+        });
+    </script>
+</body>
+</html>
